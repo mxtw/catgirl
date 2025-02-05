@@ -54,6 +54,13 @@ case "$(uname)" in
 		config libtls ncursesw
 		defvar OPENSSL_BIN openssl exec_prefix /bin/openssl
 		;;
+	(NetBSD)
+		cflags "-D'explicit_bzero(b,l)=explicit_memset((b),0,(l))'"
+		config libtls ncurses
+		echo 'LDADD.ncursesw = ${LDADD.ncurses}'
+		echo 'OBJS += compat_readpassphrase.o'
+		defstr OPENSSL_BIN /usr/bin/openssl
+		;;
 	(*)
 		config libtls ncursesw
 		defvar OPENSSL_BIN openssl exec_prefix /bin/openssl
