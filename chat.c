@@ -125,7 +125,7 @@ static void utilRead(void) {
 }
 
 uint32_t hashInit;
-uint32_t hashBound = 75;
+uint32_t hashBound = 15;
 
 static void parseHash(char *str) {
 	hashInit = strtoul(str, &str, 0);
