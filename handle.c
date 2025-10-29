@@ -343,14 +343,10 @@ static void handleReplyMOTD(struct Message *msg) {
 	char *line = msg->params[1];
 	urlScan(Network, NULL, line);
 	if (!strncmp(line, "- ", 2)) {
-		uiFormat(Network, Cold, tagTime(msg), "\3%d-\3\t%s", Gray, &line[2]);
+		uiFormat(Network, Warm, tagTime(msg), "\3%d-\3\t%s", Gray, &line[2]);
 	} else {
-		uiFormat(Network, Cold, tagTime(msg), "%s", line);
+		uiFormat(Network, Warm, tagTime(msg), "%s", line);
 	}
-}
-
-static void handleErrorNoMOTD(struct Message *msg) {
-	(void)msg;
 }
 
 static void handleReplyHelp(struct Message *msg) {
@@ -1378,10 +1374,11 @@ static const struct Handler {
 	{ "367", +ReplyBan, handleReplyBanList },
 	{ "368", -ReplyBan, NULL },
 	{ "369", -ReplyWhowas, handleReplyEndOfWhowas },
-	{ "372", 0, handleReplyMOTD },
+	{ "372", +ReplyMOTD, handleReplyMOTD },
+	{ "376", -ReplyMOTD, NULL },
 	{ "378", +ReplyWhois, handleReplyWhoisGeneric },
 	{ "379", +ReplyWhois, handleReplyWhoisGeneric },
-	{ "422", 0, handleErrorNoMOTD },
+	{ "422", -ReplyMOTD, NULL },
 	{ "432", 0, handleErrorErroneousNickname },
 	{ "433", 0, handleErrorNicknameInUse },
 	{ "437", 0, handleErrorNicknameInUse },

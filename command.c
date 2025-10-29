@@ -361,6 +361,13 @@ static void commandUninvex(uint id, char *params) {
 	channelListMode(id, '-', network.invex, params);
 }
 
+static void commandMOTD(uint id, char *params) {
+	(void)id;
+	(void)params;
+	ircFormat("MOTD\r\n");
+	replies[ReplyMOTD]++;
+}
+
 static void commandList(uint id, char *params) {
 	(void)id;
 	if (params) {
@@ -588,6 +595,7 @@ static const struct Handler {
 	{ "/list", commandList, 0, 0 },
 	{ "/me", commandMe, Multiline, 0 },
 	{ "/mode", commandMode, 0, 0 },
+	{ "/motd", commandMOTD, 0, 0 },
 	{ "/move", commandMove, 0, 0 },
 	{ "/msg", commandMsg, Multiline, 0 },
 	{ "/names", commandNames, 0, 0 },
