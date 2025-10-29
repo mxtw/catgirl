@@ -147,8 +147,9 @@ static inline uint32_t _hash(const char *str) {
 	return hash;
 }
 static inline enum Color hash(const char *str) {
-	if (hashBound < Blue) return Default;
-	return Blue + _hash(str) % (hashBound + 1 - Blue);
+	if (!hashBound) return Default;
+	enum Color color = Black + _hash(str) % (hashBound + 1 - Black);
+	return (color == Black ? White : color);
 }
 
 extern struct Network {
