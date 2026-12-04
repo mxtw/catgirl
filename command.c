@@ -509,6 +509,13 @@ static void commandUnfilter(enum Heat heat, uint id, char *params) {
 static void commandHighlight(uint id, char *params) {
 	commandFilter(Hot, id, params);
 }
+
+// this is a hack
+static void commandHistory(uint id, char *params) {
+    char *count = "50";
+    if (params) count = params;
+    ircFormat("CHATHISTORY LATEST %s * %s\r\n", idNames[id], count);
+}
 static void commandIgnore(uint id, char *params) {
 	commandFilter(Ice, id, params);
 }
@@ -587,6 +594,7 @@ static const struct Handler {
 	{ "/exec", commandExec, Multiline | Restrict, 0 },
 	{ "/help", commandHelp, 0, 0 }, // Restrict special case.
 	{ "/highlight", commandHighlight, 0, 0 },
+    { "/history", commandHistory, 0, 0 },
 	{ "/ignore", commandIgnore, 0, 0 },
 	{ "/invex", commandInvex, 0, 0 },
 	{ "/invite", commandInvite, 0, 0 },
